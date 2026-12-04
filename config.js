@@ -1,1 +1,1 @@
-window.GOOGLE_FONTS_API_KEY = 'AIzaSyDt4uWkx34-FagsY-ymHAlceAx393yq05Y';
+// Legacy Google Fonts API key retired. TextCraft Studio uses a curated font list and does not need an API key.
