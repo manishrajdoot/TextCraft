@@ -1,97 +1,95 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TextCraft - Create & Download Custom Text</title>
-    <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='grad' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%2374ebd5;stop-opacity:1'/%3E%3Cstop offset='100%25' style='stop-color:%23acb6e5;stop-opacity:1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='50' cy='50' r='50' fill='url(%23grad)'/%3E%3Ctext x='50' y='65' font-family='Poppins, sans-serif' font-size='40' font-weight='700' fill='%23003087' text-anchor='middle' style='text-shadow: 0 0 10px rgba(116, 235, 213, 0.8)'%3ETC%3C/text%3E%3Cpath d='M70 70 L80 80 L75 85 L65 75' fill='none' stroke='%23003087' stroke-width='3'/%3E%3C/svg%3E">
-    <!-- Link to CSS -->
-    <link rel="stylesheet" href="css1.css">
-    <link rel="stylesheet" href="css2.css">
-    <!-- jsPDF Library for PDF Download -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-    <!-- Google Fonts API Key -->
-    <script src="config.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101114">
+  <meta name="description" content="TextCraft Studio — design beautiful, custom text graphics and export them as crisp images.">
+  <title>TextCraft Studio — Make words visual</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=DM+Serif+Display:ital@0;1&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="studio.css">
+  <script src="studio.js" defer></script>
 </head>
 <body>
-    <div class="logo-container">
-        <div class="logo">
-            <span>T</span><span>e</span><span>x</span><span>t</span><span>C</span><span>r</span><span>a</span><span>f</span><span>t</span>
-        </div>
-        <div class="cartoon-boy"></div>
-    </div>
-    <div class="container">
-        <main>
-            <textarea id="inputText" placeholder="Apna text yahan likhein..." rows="3"></textarea>
-            <div class="font-search-container">
-                <input type="text" id="fontSearch" placeholder="Search font style...">
-            </div>
-            <div id="fontList" class="font-list"></div>
-            <button id="seeAllFonts">See All Fonts</button>
-            <div class="color-picker-container">
-                <label for="colorPicker">Text Color: </label>
-                <input type="color" id="colorPicker" value="#000000">
-            </div>
-            <div class="preview-container">
-                <div id="preview" class="preview-box">Yahan aapka text dikhega</div>
-                <button id="copyButton">Copy Text</button>
-            </div>
-            <div class="button-container">
-                <div class="format-container">
-                    <label for="formatSelector">Download Format: </label>
-                    <select id="formatSelector">
-                        <option value="png">PNG</option>
-                        <option value="jpeg">JPEG</option>
-                        <option value="bmp">BMP</option>
-                        <option value="ico">ICO</option>
-                        <option value="pdf">PDF</option>
-                    </select>
-                </div>
-                <button id="downloadButton">Download</button>
-            </div>
-        </main>
-        <!-- Footer -->
-        <footer class="footer">
-            <div class="footer-section">
-                <h3>Browser Support</h3>
-                <div class="browser-icons">
-                    <img src="https://img.icons8.com/color/48/000000/chrome.png" alt="Chrome" title="Google Chrome">
-                    <img src="https://img.icons8.com/color/48/000000/firefox.png" alt="Firefox" title="Mozilla Firefox">
-                    <img src="https://img.icons8.com/color/48/000000/internet-explorer.png" alt="IE" title="Internet Explorer">
-                    <img src="https://img.icons8.com/color/48/000000/opera.png" alt="Opera" title="Opera">
-                    <img src="https://img.icons8.com/color/48/000000/safari.png" alt="Safari" title="Safari">
-                    <img src="https://img.icons8.com/color/48/000000/duckduckgo.png" alt="DuckDuckGo" title="DuckDuckGo">
-                </div>
-            </div>
-            <div class="footer-section spark-section">
-                <h3>Connect With Us</h3>
-                <div class="social-icons">
-                    <a href="https://www.facebook.com/mmh.mrdclub/" target="_blank"><img src="https://img.icons8.com/color/48/000000/facebook.png" alt="Facebook"></a>
-                    <a href="https://x.com/manish_rajdoot" target="_blank"><img src="https://img.icons8.com/color/48/000000/twitter.png" alt="Twitter"></a>
-                    <a href="https://www.instagram.com/manish.rajdoot/" target="_blank"><img src="https://img.icons8.com/color/48/000000/instagram-new.png" alt="Instagram"></a>
-                    <a href="https://in.linkedin.com/in/manishrajdoot1" target="_blank"><img src="https://img.icons8.com/color/48/000000/linkedin.png" alt="LinkedIn"></a>
-                    <a href="#" id="emailLink"><img src="https://img.icons8.com/color/48/000000/email.png" alt="Email"></a>
-                    <a href="tel:+919602631791" id="mobileLink"><img src="https://img.icons8.com/color/48/000000/phone.png" alt="Mobile"></a>
-                </div>
-            </div>
-            <div class="footer-section spark-section about-section">
-                <h3>About TextCraft</h3>
-                <p>TextCraft is a creative platform to design and download custom text in various fonts and styles. Whether you're creating social media posts, banners, or personal projects, we provide high-quality text rendering with support for 4K resolution. Explore, create, and download with ease!</p>
-            </div>
-            <div class="footer-bottom spark-section">
-                <p>© <span id="copyrightYear"></span> TextCraft. All Rights Reserved.</p>
-            </div>
-        </footer>
-    </div>
-    <div class="rain"></div>
-    <div class="floating-elements"></div>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="TextCraft Studio home">
+        <span class="brand-mark" aria-hidden="true">T<span>.</span></span>
+        <span class="brand-copy"><strong>textcraft</strong><small>STUDIO</small></span>
+      </a>
+      <div class="topbar-center"><span class="status-dot"></span> YOUR CREATIVE CANVAS</div>
+      <a class="github-link" href="https://github.com/manishrajdoot/TextCraft" target="_blank" rel="noreferrer">SOURCE <span aria-hidden="true">↗</span></a>
+    </header>
 
-    <!-- Link to JavaScript Files -->
-    <script src="js1.js"></script>
-    <script src="js2.js"></script>
-    <script src="js3.js"></script>
-    <script src="js4.js"></script>
-    <script src="js5.js"></script>
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <div class="eyebrow"><span>TYPE · COLOR · COMPOSITION</span><span class="eyebrow-line"></span><span>01 / 01</span></div>
+        <h1 id="page-title">Make words <em>visual.</em></h1>
+        <p>Set a mood. Find your type. Make something worth sharing.</p>
+      </section>
+
+      <section class="studio-layout" aria-label="Text design studio">
+        <aside class="controls panel" aria-label="Design controls">
+          <div class="panel-heading"><div><span class="step-label">YOUR DESIGN</span><h2>Make it yours</h2></div><span class="live-pill"><span></span> LIVE</span></div>
+
+          <label class="field-label" for="text-input">Your words <span>01</span></label>
+          <textarea id="text-input" maxlength="240" rows="3" placeholder="Type something worth seeing…" spellcheck="true">Make it matter.</textarea>
+          <div class="field-meta"><span>Line breaks are preserved</span><span id="char-count">15 / 240</span></div>
+
+          <div class="section-rule"><span>TYPEFACE</span><span>02</span></div>
+          <label class="sr-only" for="font-select">Choose a typeface</label>
+          <select id="font-select" class="select-control">
+            <option value="DM Sans">DM Sans — Modern</option>
+            <option value="Space Grotesk">Space Grotesk — Geometric</option>
+            <option value="Manrope">Manrope — Clean</option>
+            <option value="DM Serif Display">DM Serif Display — Editorial</option>
+            <option value="Fraunces">Fraunces — Expressive</option>
+            <option value="Playfair Display">Playfair Display — Classic</option>
+            <option value="DM Mono">DM Mono — Technical</option>
+            <option value="IBM Plex Mono">IBM Plex Mono — Code</option>
+            <option value="Georgia">Georgia — System serif</option>
+            <option value="Arial">Arial — System sans</option>
+          </select>
+          <div class="font-preview" id="font-preview">The quick brown fox</div>
+
+          <div class="range-row"><label class="field-label" for="size-range">Size</label><output id="size-value" for="size-range">72 px</output></div>
+          <input id="size-range" class="range-control" type="range" min="24" max="144" value="72">
+
+          <div class="section-rule"><span>COLOR STORY</span><span>03</span></div>
+          <div class="color-row"><label class="field-label" for="text-color">Ink</label><div class="color-input-wrap"><input id="text-color" type="color" value="#f5efe6" aria-label="Text color"><output id="text-color-value">#F5EFE6</output></div></div>
+          <div class="swatches" aria-label="Quick text color presets">
+            <button type="button" class="swatch active" data-color="#F5EFE6" style="--swatch:#F5EFE6" aria-label="Warm ivory" title="Warm ivory"></button>
+            <button type="button" class="swatch" data-color="#F3C879" style="--swatch:#F3C879" aria-label="Soft gold" title="Soft gold"></button>
+            <button type="button" class="swatch" data-color="#96D5C9" style="--swatch:#96D5C9" aria-label="Sea glass" title="Sea glass"></button>
+            <button type="button" class="swatch" data-color="#EE9A78" style="--swatch:#EE9A78" aria-label="Terracotta" title="Terracotta"></button>
+            <button type="button" class="swatch" data-color="#C5A8ED" style="--swatch:#C5A8ED" aria-label="Lavender" title="Lavender"></button>
+            <button type="button" class="swatch" data-color="#111318" style="--swatch:#111318" aria-label="Ink black" title="Ink black"></button>
+          </div>
+          <div class="color-row background-row"><label class="field-label" for="background-color">Canvas</label><div class="background-options"><input id="background-color" type="color" value="#222630" aria-label="Canvas background color"><button type="button" id="transparent-toggle" class="text-toggle" aria-pressed="false"><span class="checker" aria-hidden="true"></span> Transparent</button></div></div>
+
+          <div class="section-rule"><span>COMPOSITION</span><span>04</span></div>
+          <div class="segmented" role="group" aria-label="Text alignment">
+            <button type="button" data-align="left" aria-pressed="false" aria-label="Align left"><span class="align-icon left-icon"></span></button>
+            <button type="button" data-align="center" aria-pressed="true" aria-label="Align center"><span class="align-icon center-icon"></span></button>
+            <button type="button" data-align="right" aria-pressed="false" aria-label="Align right"><span class="align-icon right-icon"></span></button>
+          </div>
+          <div class="style-row"><button type="button" id="weight-toggle" class="style-button" aria-pressed="false"><strong>B</strong><span>Bold</span></button><button type="button" id="italic-toggle" class="style-button" aria-pressed="false"><i>I</i><span>Italic</span></button><button type="button" id="uppercase-toggle" class="style-button" aria-pressed="false"><span class="caps-icon">Aa</span><span>Uppercase</span></button></div>
+        </aside>
+
+        <section class="preview-column" aria-label="Live preview and export">
+          <div class="preview-toolbar"><div class="preview-title"><span class="preview-indicator"></span><span>ARTBOARD</span><span class="divider">/</span><span class="muted">LIVE PREVIEW</span></div><button id="reset-button" class="quiet-button" type="button">↺ <span>Reset</span></button></div>
+          <div class="artboard-wrap"><div id="artboard" class="artboard"><canvas id="preview-canvas" width="1200" height="760" aria-label="Live preview of your text design"></canvas><div class="artboard-corner top-left"></div><div class="artboard-corner top-right"></div><div class="artboard-corner bottom-left"></div><div class="artboard-corner bottom-right"></div></div></div>
+          <div class="preview-caption"><span><span class="caption-dot"></span> PREVIEW UPDATES AS YOU DESIGN</span><span>1200 × 760 PX</span></div>
+          <div class="export-panel"><div class="export-copy"><span class="step-label">THE FINISHING TOUCH</span><strong>Ready for its close-up?</strong><small>Download your design in one click.</small></div><div class="export-actions"><label class="sr-only" for="format-select">Export format</label><select id="format-select" class="format-select"><option value="png">PNG · Transparent</option><option value="jpeg">JPEG · Compact</option></select><button id="download-button" class="download-button" type="button"><span>Download</span><span aria-hidden="true">↗</span></button></div></div>
+          <div class="toast" id="toast" role="status" aria-live="polite"></div>
+        </section>
+      </section>
+
+      <section class="closing-note"><span class="closing-star">✳</span><p>Good type has a voice.<br><strong>Give yours a canvas.</strong></p><span class="closing-index">TEXTCRAFT STUDIO · 2026</span></section>
+    </main>
+    <footer class="footer"><a class="footer-brand" href="https://github.com/manishrajdoot">BUILT WITH CURIOSITY <span>✦</span> BY MANISH RAJDOOT</a><span>DESIGN SOMETHING GOOD.</span></footer>
+  </div>
 </body>
 </html>
