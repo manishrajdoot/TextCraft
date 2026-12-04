@@ -1,49 +1,123 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101114">
-  <meta name="description" content="TextCraft Studio — a complete browser-based typography and text-art editor.">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101114">
+  <meta name="description" content="TextCraft Studio — a private, browser-based typography and text-art editor.">
+  <meta property="og:title" content="TextCraft Studio">
+  <meta property="og:description" content="Make words visual with a professional text-art studio.">
+  <meta property="og:type" content="website">
   <title>TextCraft Studio — Make words visual</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=DM+Serif+Display:ital@0;1&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="studio-extra.css">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script><script src="studio.js" defer></script>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=DM+Serif+Display:ital@0;1&family=Playfair+Display:wght@600;700&family=Space+Grotesk:wght@500;600;700&family=Bebas+Neue&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=JetBrains+Mono:wght@400;600&family=Teko:wght@500;600&family=Oswald:wght@500;600&family=Cormorant+Garamond:wght@600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+  <script type="module" src="app.js"></script>
 </head>
-<body><div class="app-shell">
-  <header class="topbar"><a class="brand" href="#" aria-label="TextCraft Studio home"><span class="brand-mark">T<span>.</span></span><span class="brand-copy"><strong>textcraft</strong><small>STUDIO</small></span></a><div class="topbar-center"><span class="status-dot"></span> YOUR CREATIVE CANVAS</div><a class="github-link" href="https://github.com/manishrajdoot/TextCraft" target="_blank" rel="noreferrer">SOURCE <span>↗</span></a></header>
-  <main>
-    <section class="intro"><div class="eyebrow"><span>TYPE · COLOR · COMPOSITION</span><span class="eyebrow-line"></span><span>TEXTCRAFT / STUDIO</span></div><h1>Make words <em>visual.</em></h1><p>A full creative canvas for setting a mood, finding your type and making work worth sharing.</p></section>
-    <section class="studio-layout" aria-label="Text design studio">
-      <aside class="controls panel" aria-label="Design controls">
-        <div class="panel-heading"><div><span class="step-label">YOUR DESIGN</span><h2>Make it yours</h2></div><span class="live-pill"><span></span> LIVE</span></div>
-        <div class="layer-heading"><label class="field-label" for="text-input">Selected text layer <span id="layer-count">01 / 01</span></label><div class="layer-actions"><button id="add-layer" type="button" title="Add text layer">＋ Add</button><button id="duplicate-layer" type="button" title="Duplicate selected layer">Duplicate</button><button id="delete-layer" type="button" title="Delete selected layer">Delete</button></div></div>
-        <textarea id="text-input" maxlength="500" rows="3" placeholder="Type something worth seeing…" spellcheck="true">Make it matter.</textarea><div class="field-meta"><span>Drag text on the artboard to position</span><span id="char-count">15 / 500</span></div>
-        <div id="layers-list" class="layers-list" aria-label="Text layers"></div>
-        <div class="section-rule"><span>START WITH A SCENE</span><span>01</span></div>
-        <div class="presets" role="group" aria-label="Design presets"><button type="button" class="preset" data-preset="poster"><span class="preset-swatch poster-swatch">Aa</span><span>Film poster</span></button><button type="button" class="preset" data-preset="editorial"><span class="preset-swatch editorial-swatch">Ag</span><span>Editorial</span></button><button type="button" class="preset" data-preset="neon"><span class="preset-swatch neon-swatch">Aa</span><span>Neon night</span></button><button type="button" class="preset" data-preset="minimal"><span class="preset-swatch minimal-swatch">Aa</span><span>Minimal</span></button></div>
-        <div class="section-rule"><span>TYPEFACE</span><span>02</span></div><label class="sr-only" for="font-search">Search typefaces</label><input id="font-search" class="search-control" type="search" placeholder="Search typefaces…" autocomplete="off"><div class="font-grid" id="font-grid" role="listbox" aria-label="Choose a typeface"></div><button type="button" class="text-action" id="show-fonts">Show all typefaces</button>
-        <div class="section-rule"><span>TYPE DETAILS</span><span>03</span></div><div class="control-row"><label class="field-label" for="size-range">Size</label><output id="size-value">72 px</output></div><input id="size-range" class="range-control" type="range" min="18" max="180" value="72">
-        <div class="control-row compact-row"><label class="field-label" for="weight-select">Weight</label><select id="weight-select" class="select-control small-select"><option value="400">Regular</option><option value="500">Medium</option><option value="600">Semibold</option><option value="700">Bold</option><option value="800">Extra bold</option></select></div>
-        <div class="dual-range"><div><div class="control-row"><label class="field-label" for="spacing-range">Letter spacing</label><output id="spacing-value">0 px</output></div><input id="spacing-range" class="range-control" type="range" min="-4" max="18" value="0"></div><div><div class="control-row"><label class="field-label" for="leading-range">Line height</label><output id="leading-value">1.2×</output></div><input id="leading-range" class="range-control" type="range" min="90" max="180" value="120"></div></div>
-        <div class="control-row position-row"><span class="field-label">Position</span><span class="position-controls"><label for="position-x">X</label><input id="position-x" type="number" min="0" max="100" value="50"><label for="position-y">Y</label><input id="position-y" type="number" min="0" max="100" value="50"><span>%</span></span></div>
-        <div class="segmented" role="group" aria-label="Text alignment"><button type="button" data-align="left" aria-pressed="false" aria-label="Align left"><span class="align-icon left-icon"></span></button><button type="button" data-align="center" aria-pressed="true" aria-label="Align center"><span class="align-icon center-icon"></span></button><button type="button" data-align="right" aria-pressed="false" aria-label="Align right"><span class="align-icon right-icon"></span></button></div>
-        <div class="style-row"><button type="button" id="italic-toggle" class="style-button" aria-pressed="false"><i>I</i><span>Italic</span></button><button type="button" id="uppercase-toggle" class="style-button" aria-pressed="false"><span class="caps-icon">Aa</span><span>Uppercase</span></button><button type="button" id="stroke-toggle" class="style-button" aria-pressed="false"><span class="outline-icon">A</span><span>Outline</span></button></div>
-        <div class="stroke-options" id="stroke-options" hidden><label class="field-label" for="stroke-color">Outline color</label><div class="color-input-wrap"><input id="stroke-color" type="color" value="#f3c879"><output id="stroke-color-value">#F3C879</output></div><input id="stroke-width" class="range-control" type="range" min="1" max="10" value="3" aria-label="Outline width"></div>
-        <div class="section-rule"><span>COLOR STORY</span><span>04</span></div><div class="color-row"><label class="field-label" for="text-color">Ink</label><div class="color-input-wrap"><input id="text-color" type="color" value="#f5efe6" aria-label="Text color"><output id="text-color-value">#F5EFE6</output></div></div>
-        <div class="swatches" aria-label="Quick text color presets"><button type="button" class="swatch active" data-color="#F5EFE6" style="--swatch:#F5EFE6" aria-label="Warm ivory"></button><button type="button" class="swatch" data-color="#F3C879" style="--swatch:#F3C879" aria-label="Soft gold"></button><button type="button" class="swatch" data-color="#96D5C9" style="--swatch:#96D5C9" aria-label="Sea glass"></button><button type="button" class="swatch" data-color="#EE9A78" style="--swatch:#EE9A78" aria-label="Terracotta"></button><button type="button" class="swatch" data-color="#C5A8ED" style="--swatch:#C5A8ED" aria-label="Lavender"></button><button type="button" class="swatch" data-color="#111318" style="--swatch:#111318" aria-label="Ink black"></button></div>
-        <div class="control-row"><label class="field-label" for="background-mode">Canvas</label><select id="background-mode" class="select-control small-select"><option value="solid">Solid color</option><option value="gradient">Gradient</option><option value="transparent">Transparent</option></select></div>
-        <div class="color-row background-row"><label class="field-label" for="background-color">Background</label><div class="background-options"><input id="background-color" type="color" value="#222630" aria-label="Canvas background color"><input id="gradient-color" type="color" value="#354052" aria-label="Gradient end color"></div></div>
-        <div class="gradient-angle" id="gradient-angle-wrap" hidden><div class="control-row"><label class="field-label" for="gradient-angle">Gradient angle</label><output id="gradient-angle-value">135°</output></div><input id="gradient-angle" class="range-control" type="range" min="0" max="360" value="135"></div>
-        <div class="dual-range"><div><div class="control-row"><label class="field-label" for="shadow-range">Glow / shadow</label><output id="shadow-value">0 px</output></div><input id="shadow-range" class="range-control" type="range" min="0" max="40" value="0"></div><div class="control-row"><label class="field-label" for="shadow-color">Shadow color</label><input id="shadow-color" class="mini-color" type="color" value="#f3c879" aria-label="Shadow color"></div></div>
-        <div class="section-rule"><span>SHARE YOUR WORDS</span><span>05</span></div><div class="copy-controls"><label class="sr-only" for="unicode-style">Fancy text style</label><select id="unicode-style" class="select-control"><option value="bold">Bold Unicode</option><option value="italic">Italic Unicode</option><option value="boldItalic">Bold italic</option><option value="script">Script</option><option value="boldScript">Bold script</option><option value="gothic">Gothic</option><option value="boldGothic">Bold Gothic</option><option value="doubleStruck">Double struck</option><option value="monospace">Monospace</option><option value="circled">Circled</option></select><div class="copy-buttons"><button type="button" class="secondary-button" id="copy-plain">Copy text</button><button type="button" class="secondary-button" id="copy-fancy">Copy styled</button></div></div>
+<body>
+  <div class="app" id="app">
+    <header class="topbar">
+      <button class="brand" id="brand-home" type="button" aria-label="TextCraft Studio home">
+        <span class="brand-mark">T<span>.</span></span>
+        <span class="brand-copy">textcraft<small>STUDIO</small></span>
+      </button>
+      <div class="project-title-wrap">
+        <span class="saved-state" id="saved-state"><i></i> Saved</span>
+        <input id="project-name" class="project-name" value="Untitled design" maxlength="80" aria-label="Project name">
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" id="undo-btn" type="button" title="Undo (Ctrl+Z)" aria-label="Undo">↶</button>
+        <button class="icon-btn" id="redo-btn" type="button" title="Redo (Ctrl+Y)" aria-label="Redo">↷</button>
+        <span class="divider"></span>
+        <button class="icon-btn" id="zoom-out" type="button" title="Zoom out" aria-label="Zoom out">−</button>
+        <button class="zoom-label" id="zoom-reset" type="button" title="Fit canvas" aria-label="Reset zoom to fit">100%</button>
+        <button class="icon-btn" id="zoom-in" type="button" title="Zoom in" aria-label="Zoom in">+</button>
+        <button class="icon-btn" id="fullscreen-btn" type="button" title="Fullscreen preview" aria-label="Fullscreen preview">⛶</button>
+        <button class="export-btn" id="export-btn" type="button"><span>Export</span><b>⌄</b></button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <aside class="left-rail" aria-label="Studio tools">
+        <nav class="rail-tools" id="rail-tools">
+          <button class="rail-tool active" type="button" data-panel="templates"><span>▦</span><small>Templates</small></button>
+          <button class="rail-tool" type="button" data-panel="text"><span>T</span><small>Text</small></button>
+          <button class="rail-tool" type="button" data-panel="elements"><span>◈</span><small>Elements</small></button>
+          <button class="rail-tool" type="button" data-panel="background"><span>◐</span><small>Background</small></button>
+          <button class="rail-tool" type="button" data-panel="uploads"><span>↥</span><small>Uploads</small></button>
+          <button class="rail-tool" type="button" data-panel="layers"><span>▰</span><small>Layers</small></button>
+        </nav>
+        <section class="rail-panel" id="rail-panel">
+          <div class="panel-head"><div><span>LIBRARY</span><h2 id="library-title">Templates</h2></div><button class="close-mobile-panel" type="button" aria-label="Close panel">×</button></div>
+          <div id="library-content"></div>
+        </section>
       </aside>
-      <section class="preview-column" aria-label="Live preview and export"><div class="preview-toolbar"><div class="preview-title"><span class="preview-indicator"></span><span>ARTBOARD</span><span class="divider">/</span><span class="muted">LIVE PREVIEW</span></div><div class="toolbar-actions"><button id="undo-button" class="quiet-button" type="button" title="Undo (Ctrl+Z)">↶</button><button id="redo-button" class="quiet-button" type="button" title="Redo (Ctrl+Y)">↷</button><button id="reset-button" class="quiet-button" type="button">↺ <span>Reset</span></button></div></div>
-        <div class="artboard-wrap"><div id="artboard" class="artboard"><canvas id="preview-canvas" width="1200" height="760" aria-label="Live preview; drag a text layer to reposition"></canvas><div class="artboard-corner top-left"></div><div class="artboard-corner top-right"></div><div class="artboard-corner bottom-left"></div><div class="artboard-corner bottom-right"></div></div></div>
-        <div class="preview-caption"><span><span class="caption-dot"></span> DRAG TEXT TO REPOSITION</span><span>1200 × 760 PX</span></div>
-        <div class="project-actions"><button id="save-project" class="secondary-button" type="button">Save project file</button><label class="secondary-button import-label" for="load-project">Open project file</label><input id="load-project" type="file" accept="application/json,.json" hidden></div>
-        <div class="export-panel"><div class="export-copy"><span class="step-label">THE FINISHING TOUCH</span><strong>Ready for its close-up?</strong><small>PNG · JPEG · BMP · ICO · SVG · PDF</small></div><div class="export-actions"><label class="sr-only" for="format-select">Export format</label><select id="format-select" class="format-select"><option value="png">PNG · Transparent</option><option value="jpeg">JPEG · Compact</option><option value="bmp">BMP · Bitmap</option><option value="ico">ICO · Icon</option><option value="svg">SVG · Vector</option><option value="pdf">PDF · Document</option></select><button id="download-button" class="download-button" type="button"><span>Download</span><span>↗</span></button></div></div><div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+      <section class="stage-area" aria-label="Canvas workspace">
+        <div class="context-toolbar" id="context-toolbar">
+          <div class="context-group"><button id="align-left" type="button" title="Align left">≡</button><button id="align-center" type="button" title="Align center">≡</button><button id="align-right" type="button" title="Align right">≡</button></div>
+          <span></span>
+          <button id="flip-h" type="button" title="Flip horizontal">⇆</button>
+          <button id="flip-v" type="button" title="Flip vertical">↕</button>
+          <button id="bring-forward" type="button" title="Bring forward">⌃</button>
+          <button id="send-backward" type="button" title="Send backward">⌄</button>
+          <span></span>
+          <button id="duplicate-layer" type="button" title="Duplicate (Ctrl+D)">⧉</button>
+          <button id="delete-layer" type="button" title="Delete">⌫</button>
+        </div>
+        <div class="stage-viewport" id="stage-viewport">
+          <div class="ruler ruler-x" id="ruler-x"></div>
+          <div class="ruler ruler-y" id="ruler-y"></div>
+          <div class="canvas-shell" id="canvas-shell">
+            <canvas id="artboard" width="1200" height="760" tabindex="0" aria-label="TextCraft design canvas"></canvas>
+          </div>
+        </div>
+        <footer class="stage-footer">
+          <button id="pages-btn" type="button">1 page <b>⌄</b></button>
+          <div class="page-actions"><button id="new-page" type="button" title="Add page">＋</button><button id="duplicate-page" type="button" title="Duplicate page">⧉</button></div>
+          <div class="canvas-status"><span id="selection-status">No selection</span><span id="canvas-size-status">1200 × 760</span></div>
+        </footer>
       </section>
-    </section>
-    <section class="closing-note"><span class="closing-star">✳</span><p>Good type has a voice.<br><strong>Give yours a canvas.</strong></p><span class="closing-index">TEXTCRAFT STUDIO</span></section>
-  </main><footer class="footer"><a class="footer-brand" href="https://github.com/manishrajdoot">BUILT WITH CURIOSITY <span>✦</span> BY MANISH RAJDOOT</a><span>DESIGN SOMETHING GOOD.</span></footer>
-</div></body></html>
+
+      <aside class="inspector" aria-label="Context inspector">
+        <div class="inspector-tabs"><button class="active" type="button" data-inspector="properties">Properties</button><button type="button" data-inspector="animate">Animate</button></div>
+        <section id="properties-panel" class="inspector-content">
+          <div class="empty-selection" id="empty-selection"><span>✦</span><strong>Select an object</strong><p>Choose a layer on the canvas or from the Layers panel.</p></div>
+          <div id="selection-inspector" hidden>
+            <div class="inspector-section">
+              <div class="section-title"><span>TEXT</span><button id="rename-layer" type="button" title="Rename">Rename</button></div>
+              <textarea id="text-content" class="control-textarea" rows="3" maxlength="1000" aria-label="Text content"></textarea>
+              <div class="control-row"><label for="font-family">Typeface</label><select id="font-family" class="control select"><option value="DM Sans">DM Sans</option><option value="DM Serif Display">DM Serif Display</option><option value="Playfair Display">Playfair Display</option><option value="Space Grotesk">Space Grotesk</option><option value="Bebas Neue">Bebas Neue</option><option value="Manrope">Manrope</option><option value="Fraunces">Fraunces</option><option value="Cormorant Garamond">Cormorant Garamond</option><option value="IBM Plex Mono">IBM Plex Mono</option><option value="JetBrains Mono">JetBrains Mono</option><option value="Noto Sans Devanagari">Noto Sans Devanagari</option><option value="Georgia">Georgia</option><option value="Arial">Arial</option></select></div>
+              <div class="control-grid"><label>Size <input id="font-size" type="number" min="8" max="300" value="72"></label><label>Weight <select id="font-weight"><option value="400">400</option><option value="500">500</option><option value="600">600</option><option value="700">700</option><option value="800">800</option></select></label></div>
+              <div class="control-grid"><label>Spacing <input id="letter-spacing" type="number" min="-20" max="40" value="0"></label><label>Line height <input id="line-height" type="number" min="70" max="220" value="120"></label></div>
+              <div class="segmented"><button id="style-bold" type="button" title="Bold"><b>B</b></button><button id="style-italic" type="button" title="Italic"><i>I</i></button><button id="style-uppercase" type="button" title="Uppercase">AA</button><button id="style-underline" type="button" title="Underline"><u>U</u></button></div>
+              <div class="control-grid"><label>Text color <input id="text-color" type="color" value="#f5efe6"></label><label>Opacity <input id="layer-opacity" type="range" min="0" max="100" value="100"></label></div>
+            </div>
+            <div class="inspector-section"><div class="section-title"><span>TRANSFORM</span></div><div class="control-grid"><label>X <input id="position-x" type="number"></label><label>Y <input id="position-y" type="number"></label></div><div class="control-grid"><label>W <input id="size-w" type="number" min="1"></label><label>H <input id="size-h" type="number" min="1"></label></div><label class="control-range">Rotation <input id="rotation" type="range" min="-180" max="180" value="0"></label></div>
+            <div class="inspector-section"><div class="section-title"><span>FILL & EFFECT</span></div><div class="effect-options"><button type="button" data-effect="shadow">Shadow</button><button type="button" data-effect="outline">Outline</button><button type="button" data-effect="glitch">Glitch</button><button type="button" data-effect="glow">Glow</button></div><label class="control-range">Effect intensity <input id="effect-intensity" type="range" min="0" max="40" value="10"></label></div>
+          </div>
+        </section>
+        <section id="animate-panel" class="inspector-content" hidden><div class="inspector-section"><div class="section-title"><span>MOTION</span></div><label class="control-row"><span>Animation</span><select id="animation-type" class="control"><option value="none">None</option><option value="fade">Fade</option><option value="slide">Slide up</option><option value="zoom">Zoom</option><option value="bounce">Bounce</option><option value="glitch">Glitch</option><option value="flicker">Neon flicker</option><option value="typewriter">Typewriter</option></select></label><div class="control-grid"><label>Duration <input id="animation-duration" type="number" min="0.1" max="20" step="0.1" value="1"></label><label>Delay <input id="animation-delay" type="number" min="0" max="20" step="0.1" value="0"></label></div><button id="preview-animation" class="wide-btn" type="button">▶ Preview</button></div></section>
+        <section class="layer-browser"><div class="section-title"><span>LAYERS</span><button id="add-text-layer" type="button">＋ Text</button></div><div id="layers-list" role="list"></div></section>
+      </aside>
+    </main>
+
+    <div class="export-menu" id="export-menu" hidden>
+      <button type="button" data-export="png">PNG <small>Transparent-ready · 2×</small></button>
+      <button type="button" data-export="jpeg">JPEG <small>High quality</small></button>
+      <button type="button" data-export="webp">WebP <small>Optimized</small></button>
+      <button type="button" data-export="bmp">BMP <small>Bitmap</small></button>
+      <button type="button" data-export="ico">ICO <small>256 px</small></button>
+      <button type="button" data-export="svg">SVG <small>Vector</small></button>
+      <button type="button" data-export="pdf">PDF <small>Document</small></button>
+      <button type="button" data-export="json">Project <small>.textcraft JSON</small></button>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="tour" id="tour" hidden><div class="tour-card"><span class="tour-number">01</span><h2>Welcome to TextCraft</h2><p>Add text, choose a font, shape the composition, then export a crisp graphic—everything stays in your browser.</p><div><button id="skip-tour" type="button">Skip</button><button id="next-tour" type="button">Explore the canvas</button></div></div></div>
+  </div>
+</body>
+</html>
