@@ -1,29 +1,27 @@
 # TextCraft Studio
 
-A small browser-based typography studio for turning words into polished shareable graphics. TextCraft runs as a static site: open `index.html` or visit the GitHub Pages deployment.
+A fully client-side typography and text-art studio. No backend, account, build step, API key or framework required. Open `index.html` or use the GitHub Pages site.
 
-## Studio features
+## Design tools
 
-- Live canvas preview with preserved line breaks and automatic wrapping
-- Curated typefaces, font size, weight, italic and uppercase controls
-- Ink and canvas color controls, quick palettes and transparent PNG canvas
-- Left, center and right composition controls
-- Export high-resolution PNG or JPEG (2× canvas); transparent JPEG exports use white
-- Responsive layout, keyboard focus states and reduced-motion support
-- No app framework, API key, server or build step required
+- Live 1200 × 760 canvas with wrapping, preserved line breaks, alignment and high-resolution preview.
+- Searchable curated typeface library with live font samples and system-font fallbacks.
+- Size, weight, tracking, line height, italic, uppercase and outline controls.
+- Ink and outline colors, six color swatches, solid or gradient canvas, angle control, transparent canvas, and text glow/shadow.
+- Film-poster, editorial, neon and minimal starting scenes.
+- Plain-text copy and Unicode bold, italic, bold-italic, script, bold-script, double-struck, monospace and circled copy styles.
+- Export PNG, JPEG, BMP, ICO, SVG and PDF. PNG keeps transparency; JPEG/BMP use a white backing where needed. PDF requires the jsPDF CDN to be reachable.
+- Current design settings are saved locally in this browser; Reset clears the saved design and restores defaults.
+- Responsive layout, keyboard focus states and reduced-motion support.
 
-Google Fonts are loaded from Google Fonts when online; system font options remain available if the network is unavailable. The earlier prototype scripts are retained in the repository for reference; the Studio page loads only `studio.js`.
+Google Fonts are fetched from Google Fonts when online; the app itself is static HTML, CSS and JavaScript. The previous prototype scripts remain in the repository as historical files; the Studio page loads `studio.js` only.
 
 ## Run locally
 
-Open `index.html` in a browser, or serve this folder with any static file server. For example:
+Open `index.html` in a browser or run any static server, for example:
 
 ```sh
 python -m http.server 8000
 ```
 
-Then open `http://localhost:8000`.
-
-## Export notes
-
-PNG preserves transparency. JPEG uses a white background when transparent canvas is selected. Export output is rendered at 2× the preview dimensions.
+Then visit `http://localhost:8000`.
