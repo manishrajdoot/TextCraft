@@ -2,24 +2,24 @@
 
 Free, browser-based typography and text-art editor.
 
-- Live 1200 × 760 canvas
-- Text, shape and image layers
-- Drag selection, resize fields, rotation and opacity
-- Undo/redo, templates and local IndexedDB autosave
-- PNG, JPEG, WebP, SVG, PDF and `.textcraft.json` export
-- Mobile bottom navigation and keyboard shortcuts
-- PWA and SEO metadata
+## Run locally
 
-## Run
+Serve the repository root with `python -m http.server 8080`, then open `http://localhost:8080`.
 
-```bash
-python -m http.server 8080
-```
+## GitHub Pages
 
-Open `http://localhost:8080`.
+Deploy the `main` branch from the repository root in **Settings → Pages**. Canonical site: https://manishrajdoot.github.io/TextCraft/
 
-## Deploy on GitHub Pages
+## SEO files
 
-Push to `main`, open repository Settings → Pages, and deploy from the root of `main`.
+The page includes a canonical URL, descriptive title, meta description, Open Graph/Twitter metadata and WebApplication structured data. `robots.txt` allows crawling and points crawlers to `sitemap.xml`. Add the site in Google Search Console and request indexing to help Google discover updates; SEO metadata cannot guarantee a ranking or instant indexing.
 
-Canonical site: https://manishrajdoot.github.io/TextCraft/
+## App controls
+
+Text, shape and image layers; layer visibility and locks; templates; canvas drag; properties; keyboard nudges; undo/redo; browser-local autosave; PNG, JPEG, WebP, SVG, PDF and JSON export.
+
+Keyboard: Ctrl/Cmd+Z undo, Ctrl/Cmd+Y redo, Ctrl/Cmd+D duplicate, Delete remove, arrows nudge and Shift+Arrow larger nudge.
+
+## Troubleshooting cached versions
+
+TextCraft uses a versioned service-worker cache. After deployment, reload the page. If an older version remains, close installed/PWA tabs and clear the site data or use a hard refresh.
