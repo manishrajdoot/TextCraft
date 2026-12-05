@@ -1,6 +1,6 @@
 # TextCraft Studio 5.0
 
-**Developer:** Manish Rajdoot  
+**Developer:** Manish Rajdoot
 **Release focus:** a cinematic first-run experience and a cleaner path into creating.
 
 ## What changed
