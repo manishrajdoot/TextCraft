@@ -1,5 +1,5 @@
-const CACHE='textcraft-studio-v10';
-const ASSETS=['./','./index.html','./styles.css','./app.js','./manifest.json','./favicon.svg','./robots.txt','./sitemap.xml','./social-preview.svg','./docs/PRODUCT_BRIEF.md','./docs/SDLC.md','./docs/PROTOTYPE.md','./docs/ARCHITECTURE.md','./docs/ROADMAP.md','./docs/DECISIONS.md'];
+const CACHE='textcraft-studio-v11';
+const ASSETS=['./','./index.html','./styles.css','./app.js','./manifest.json','./favicon.svg','./robots.txt','./sitemap.xml','./social-preview.svg','./docs/PRODUCT_BRIEF.md','./docs/SDLC.md','./docs/PROTOTYPE.md','./docs/ARCHITECTURE.md','./docs/ROADMAP.md','./docs/DECISIONS.md','./docs/RELEASE_NOTES_5.0.md'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('textcraft-studio-')&&x!==CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;const u=new URL(e.request.url);if(u.origin!==self.location.origin)return;e.respondWith(fetch(e.request,{cache:'no-cache'}).then(r=>{if(r.ok){const c=r.clone();caches.open(CACHE).then(x=>x.put(e.request,c))}return r}).catch(()=>caches.match(e.request).then(r=>r||caches.match('./index.html'))))});

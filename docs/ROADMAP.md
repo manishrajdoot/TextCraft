@@ -1,6 +1,13 @@
 # Delivery Roadmap
 
-## Now — PWA product completeness
+## Released — TextCraft Studio 5.0
+
+- Cinematic, responsive welcome surface with live motion and reduced-motion handling.
+- One-tap blank-design start and 40+ template exploration actions connected to editor state.
+- Consistent 5.0 identity in the app shell, Help, Settings, and install manifest.
+- Updated service-worker cache so installed PWAs receive the v5.0 shell.
+
+## Next — PWA product completeness
 
 1. Product/SDLC/prototype/architecture documentation.
 2. Help and Settings surfaces with real behavior; clear Manish Rajdoot authorship.

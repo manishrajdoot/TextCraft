@@ -1,4 +1,4 @@
-# TextCraft Studio
+# TextCraft Studio v5.0
 
 A browser-based typography and social-graphics editor. Build posters and text art from 40+ templates, arrange text/shape/image layers, add motion, then export finished work without an account.
 
@@ -14,6 +14,7 @@ The product brief, phased SDLC, responsive prototype, platform architecture, rel
 - [Architecture and platform support](docs/ARCHITECTURE.md)
 - [Delivery roadmap and risks](docs/ROADMAP.md)
 - [Architecture decisions](docs/DECISIONS.md)
+- [TextCraft Studio 5.0 release notes](docs/RELEASE_NOTES_5.0.md)
 
 ## Highlights
 
@@ -28,6 +29,7 @@ The product brief, phased SDLC, responsive prototype, platform architecture, rel
 - Help center with first-run steps, keyboard shortcuts, privacy guidance and developer attribution
 - Persistent settings for theme, reduced motion, autosave, default export and raster scale
 - PWA install prompt when supported, plus browser-specific install guidance
+- v5.0 cinematic creator welcome screen with working start and template actions
 
 ## Run locally
 

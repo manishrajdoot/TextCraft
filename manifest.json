@@ -1,7 +1,7 @@
 {
-  "name": "TextCraft Studio by Manish Rajdoot",
+  "name": "TextCraft Studio v5.0 by Manish Rajdoot",
   "short_name": "TextCraft",
-  "description": "Create cinematic typography posters and social graphics in your browser.",
+  "description": "TextCraft Studio v5.0 — create cinematic typography posters, animations and social graphics.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

@@ -2,6 +2,7 @@
 
 **Product owner / developer:** Manish Rajdoot
 **Product:** TextCraft Studio
+**Current release:** 5.0
 **Design status:** Phase 1 complete; implementation follows the gates in `SDLC.md`.
 **Current delivery:** Static, installable web app (PWA), hosted on GitHub Pages.
 
