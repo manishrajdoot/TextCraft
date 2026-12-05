@@ -4,21 +4,21 @@ This document is the delivery contract. Work proceeds gate by gate; later phases
 
 ## Phase 0 — Discovery and baseline
 
-**Inputs:** current `main`, user request, existing static app, GitHub Pages deployment.  
-**Activities:** inventory screens, scripts, external dependencies, storage and service-worker behavior; identify defects before expanding surface area.  
-**Outputs:** `PRODUCT_BRIEF.md`, this SDLC, `PROTOTYPE.md`, `ARCHITECTURE.md`, `ROADMAP.md`.  
+**Inputs:** current `main`, user request, existing static app, GitHub Pages deployment.
+**Activities:** inventory screens, scripts, external dependencies, storage and service-worker behavior; identify defects before expanding surface area.
+**Outputs:** `PRODUCT_BRIEF.md`, this SDLC, `PROTOTYPE.md`, `ARCHITECTURE.md`, `ROADMAP.md`.
 **Exit:** goals, users, constraints, boundaries, and acceptance criteria are documented.
 
 ## Phase 1 — Product/design
 
-**Activities:** user journeys, information architecture, responsive editor shell, modal prototypes, settings/help content, error/empty/offline states, accessibility and privacy review.  
-**Outputs:** prototype spec, visual tokens, interaction states, component list, platform support matrix.  
+**Activities:** user journeys, information architecture, responsive editor shell, modal prototypes, settings/help content, error/empty/offline states, accessibility and privacy review.
+**Outputs:** prototype spec, visual tokens, interaction states, component list, platform support matrix.
 **Exit:** every planned control has a behavior and each screen has a desktop/mobile layout.
 
 ## Phase 2 — Architecture and risk design
 
-**Activities:** define local project model, preference schema, import/export boundaries, install/offline strategy, browser support, future native wrapper seam.  
-**Outputs:** `ARCHITECTURE.md`, risk register in `ROADMAP.md`, decisions recorded here.  
+**Activities:** define local project model, preference schema, import/export boundaries, install/offline strategy, browser support, future native wrapper seam.
+**Outputs:** `ARCHITECTURE.md`, risk register in `ROADMAP.md`, decisions recorded here.
 **Exit:** no secrets/server dependency in static frontend; data compatibility and recovery behavior documented.
 
 ## Phase 3 — Incremental implementation
@@ -37,10 +37,10 @@ Each slice includes UI, behavior, no-data/unsupported/error states, and acceptan
 
 ## Phase 4 — Verification
 
-**Static checks:** syntax, HTML IDs/handlers, manifest/metadata consistency, no uncommitted artifacts.  
-**Behavior checks:** project create/restore, editing/history, autosave on/off, settings persistence, export variants, help content, install unavailable/available states.  
-**Device checks:** Chromium desktop, Firefox, Safari/WebKit where available; phone-width and tablet-width layouts; installed PWA and offline reload.  
-**Accessibility checks:** keyboard-only, focus return, dialog Escape, screen-reader labels, reduced motion, contrast.  
+**Static checks:** syntax, HTML IDs/handlers, manifest/metadata consistency, no uncommitted artifacts.
+**Behavior checks:** project create/restore, editing/history, autosave on/off, settings persistence, export variants, help content, install unavailable/available states.
+**Device checks:** Chromium desktop, Firefox, Safari/WebKit where available; phone-width and tablet-width layouts; installed PWA and offline reload.
+**Accessibility checks:** keyboard-only, focus return, dialog Escape, screen-reader labels, reduced motion, contrast.
 **Exit:** release-critical flows pass; unsupported platform features display clear explanations.
 
 ## Phase 5 — Release and deployment

@@ -1,8 +1,8 @@
 # TextCraft Studio — Product Brief
 
-**Product owner / developer:** Manish Rajdoot  
-**Product:** TextCraft Studio  
-**Design status:** Phase 1 complete; implementation follows the gates in `SDLC.md`.  
+**Product owner / developer:** Manish Rajdoot
+**Product:** TextCraft Studio
+**Design status:** Phase 1 complete; implementation follows the gates in `SDLC.md`.
 **Current delivery:** Static, installable web app (PWA), hosted on GitHub Pages.
 
 ## Product vision
