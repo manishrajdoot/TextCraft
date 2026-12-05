@@ -30,3 +30,28 @@ body{background:radial-gradient(ellipse at 52% -18%,#344250 0,transparent 46%),r
 .workspace{overflow:hidden}
 .stage{height:100%;overflow:hidden}
 .workspace{grid-template-rows:minmax(0,1fr)}
+
+/* Help and settings product surfaces */
+.productDialog{width:min(620px,calc(100% - 28px));max-height:min(82dvh,760px);padding:0;border:1px solid #ffffff22;border-radius:18px;background:linear-gradient(155deg,#1c202a,#14161e);color:var(--text);box-shadow:0 28px 100px #000b}
+.productDialog::backdrop{background:#06080cbd;backdrop-filter:blur(8px)}
+.productDialog form{display:flex;flex-direction:column;max-height:min(82dvh,760px)}
+.dialogHead{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:20px 22px 15px;border-bottom:1px solid #ffffff12;background:#191c25f5;backdrop-filter:blur(16px)}
+.dialogHead small{font:9px var(--mono);letter-spacing:1.5px;color:var(--gold)}.dialogHead h2{margin:5px 0 0;font:28px var(--serif)}
+.dialogBody{overflow:auto;padding:4px 22px 20px}.dialogBody section{padding:16px 0;border-bottom:1px solid #ffffff12}.dialogBody h3{margin:0 0 9px;font:18px var(--serif)}.dialogBody p,.dialogBody li{color:var(--muted);font-size:12px;line-height:1.65}.dialogBody ol{padding-left:20px;margin:0}.dialogBody li+li{margin-top:4px}
+.shortcutList{display:grid;grid-template-columns:1fr auto;gap:8px 16px;margin:0;color:var(--muted);font-size:11px}.shortcutList dd{margin:0;color:var(--text);font-family:var(--mono);font-size:10px;text-align:right}
+.aboutCard,.installCard{display:flex;align-items:center;gap:12px;padding:15px;margin-top:14px;border:1px solid #ffffff14;border-radius:12px;background:#ffffff05}.aboutCard>div,.installCard>div{display:grid;gap:4px;flex:1}.aboutCard small,.installCard small{color:var(--muted);font-size:10px;line-height:1.5}.aboutCard a{font-size:10px;color:var(--gold);text-decoration:none}.installCard button,.settingsFooter button{border:1px solid #efc87965;border-radius:8px;padding:8px 11px;background:#efc87916;color:var(--gold);font-size:11px}
+.settingRow{display:flex;align-items:center;justify-content:space-between;gap:18px}.settingRow>div{display:grid;gap:4px}.settingRow b,.installCard b{font-size:12px}.settingRow small{color:var(--muted);font-size:10px;line-height:1.45}.settingRow select{width:min(190px,42%);height:36px;border:1px solid var(--line);border-radius:8px;background:#101216;color:var(--text);padding:0 9px;font-size:11px}.settingRow input[type=checkbox]{width:20px;height:20px;accent-color:var(--gold)}
+.settingsFooter{display:flex;justify-content:space-between;align-items:center;padding-top:16px;color:var(--muted);font-size:10px}.settingsFooter button{background:transparent;border-color:var(--line);color:var(--text)}
+#exportMenu button[aria-pressed=true]{background:#efc87914;color:var(--gold)}#exportMenu button[aria-pressed=true]::after{content:'Default';font-size:9px;color:var(--mint);margin-left:auto;padding-right:8px}
+:root[data-theme=light]{color-scheme:light;--bg:#edf0f4;--panel:#fff;--raised:#f4f5f7;--line:#d4d9e1;--text:#19202a;--muted:#5d6673;--gold:#9b6812;--mint:#087765;--coral:#b54732}
+:root[data-theme=light] body{background:radial-gradient(ellipse at 50% -15%,#dbe5ed 0,transparent 48%),var(--bg)}
+:root[data-theme=light] .topbar,:root[data-theme=light] .left,:root[data-theme=light] .tool-panel,:root[data-theme=light] .inspector,:root[data-theme=light] .tabs,:root[data-theme=light] .stagefoot{background:#f8f9fb;color:var(--text)}
+:root[data-theme=light] .stage,:root[data-theme=light] .contextbar{background:#e9edf2;color:var(--text)}
+:root[data-theme=light] .project-field input,:root[data-theme=light] .section textarea,:root[data-theme=light] .wide,:root[data-theme=light] .grid select,:root[data-theme=light] .grid input,:root[data-theme=light] .settingRow select{background:#fff;color:var(--text);border-color:var(--line)}
+:root[data-theme=light] .productDialog{background:#fff;color:var(--text);border-color:#cbd2dc}:root[data-theme=light] .dialogHead{background:#f7f8fa}:root[data-theme=light] .aboutCard,:root[data-theme=light] .installCard{background:#f3f5f8;border-color:var(--line)}
+:root[data-theme=light] .exportMenu,:root[data-theme=light] .modalCard,:root[data-theme=light] .tourCard{background:#fff;color:var(--text);border-color:var(--line)}
+:root[data-theme=light] .contextbar button,:root[data-theme=light] .icon,:root[data-theme=light] .zoom,:root[data-theme=light] .rail-tool{color:#344052}
+:root[data-theme=light] .templateCard{color:#fff}:root[data-theme=light] .rail-tool.active{color:var(--gold)}
+:root[data-motion=reduce] *,:root[data-motion=reduce] *::before,:root[data-motion=reduce] *::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+@media(max-width:560px){.productDialog{width:calc(100% - 16px);max-height:calc(100dvh - 24px);border-radius:16px}.productDialog form{max-height:calc(100dvh - 24px)}.dialogHead{padding:16px}.dialogBody{padding:2px 16px 16px}.settingRow{gap:10px}.settingRow select{width:44%}.shortcutList{grid-template-columns:1fr;gap:4px}.shortcutList dd{text-align:left;margin-bottom:7px}}
+@media(max-width:760px){.stage{height:auto}}

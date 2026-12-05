@@ -2,6 +2,19 @@
 
 A browser-based typography and social-graphics editor. Build posters and text art from 40+ templates, arrange text/shape/image layers, add motion, then export finished work without an account.
 
+**Product developer:** Manish Rajdoot
+
+## Product and delivery design
+
+The product brief, phased SDLC, responsive prototype, platform architecture, release roadmap, and decision records are documented before feature expansion:
+
+- [Product brief](docs/PRODUCT_BRIEF.md)
+- [SDLC and release gates](docs/SDLC.md)
+- [Prototype and interaction design](docs/PROTOTYPE.md)
+- [Architecture and platform support](docs/ARCHITECTURE.md)
+- [Delivery roadmap and risks](docs/ROADMAP.md)
+- [Architecture decisions](docs/DECISIONS.md)
+
 ## Highlights
 
 - 40 cinematic, editorial, playful and social-ready design templates
@@ -12,6 +25,9 @@ A browser-based typography and social-graphics editor. Build posters and text ar
 - Autosave and project gallery stored locally in the browser with IndexedDB
 - Responsive desktop and mobile editor; installable PWA with offline app-shell caching
 - Open Graph, Twitter Card and WebApplication structured metadata
+- Help center with first-run steps, keyboard shortcuts, privacy guidance and developer attribution
+- Persistent settings for theme, reduced motion, autosave, default export and raster scale
+- PWA install prompt when supported, plus browser-specific install guidance
 
 ## Run locally
 
@@ -33,4 +49,4 @@ Open <http://localhost:8080>.
 
 ## Privacy and deployment
 
-Designs and autosaves stay in the current browser profile; uploads are embedded in the local project. Push to `main` and configure GitHub Pages to serve the repository root. Public URL: <https://manishrajdoot.github.io/TextCraft/>.
+Designs and autosaves stay in the current browser profile; uploads are embedded in the local project. Responsive browser/PWA support is the current delivery. Native signed Windows/macOS installers and Android/iOS store packages are future releases with separate platform builds and verification. Push to `main` and configure GitHub Pages to serve the repository root. Public URL: <https://manishrajdoot.github.io/TextCraft/>.

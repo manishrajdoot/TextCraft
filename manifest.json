@@ -1,2 +1,14 @@
 {
-  "name":"TextCraft Studio","short_name":"TextCraft","description":"A professional browser-based typography and text-art studio.","start_url":"./","scope":"./","display":"standalone","orientation":"any","background_color":"#101114","theme_color":"#101114","icons":[{"src":"favicon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}
+  "name": "TextCraft Studio by Manish Rajdoot",
+  "short_name": "TextCraft",
+  "description": "Create cinematic typography posters and social graphics in your browser.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#101114",
+  "theme_color": "#101114",
+  "icons": [
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
